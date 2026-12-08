@@ -1,0 +1,20 @@
+
+import axios from "axios";
+
+export const getMessages = async (conversationId) => {
+    try {
+        const { data } = await axios.get(
+            `${process.env.CHAT_SERVICE}/get-messages/${conversationId}`
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+        console.error(
+            "Get messages error:",
+            error.response?.data || error.message
+        );
+
+        return [];
+    }
+};
